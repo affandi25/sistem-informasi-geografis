@@ -5,57 +5,90 @@
     <meta charset="utf-8">
     <title>404 Halaman Tidak Ditemukan - GeoSignal Jateng</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Halaman tidak ditemukan pada portal GeoSignal Jateng." name="description">
+
+    <!-- Favicon -->
     <link href="img/favicon.svg" rel="icon" type="image/svg+xml">
+
+    <!-- Plus Jakarta Sans: display 800/700, teks 500/400 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Hanken+Grotesk:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/editorial.css" rel="stylesheet">
+
+    <!-- GeoSignal design system -->
+    <link href="css/app.css" rel="stylesheet">
 </head>
 
 <body>
-    <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0 shadow-sm">
-        <a href="index.html" class="navbar-brand d-flex align-items-center">
-            <h2 class="m-0 fw-bold"><i class="fa fa-broadcast-tower text-primary me-2"></i>GeoSignal <span class="text-primary">Jateng</span></h2>
-        </a>
-        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarCollapse">
-            <div class="navbar-nav ms-auto py-3 py-lg-0">
-                <a href="index.html" class="nav-item nav-link">Beranda</a>
-                <a href="index.html#tabel-section" class="nav-item nav-link">Tabel Data</a>
-                <a href="about.html" class="nav-item nav-link">Metodologi &amp; Data</a>
-                <a href="analisis.html" class="nav-item nav-link">Analisis Tipologi</a>
-                <a href="contact.html" class="nav-item nav-link">Peneliti &amp; Rekomendasi</a>
-            </div>
-            <a href="peta/index.html" target="_blank" class="btn btn-primary py-2 px-4 d-none d-lg-block ms-3"><i class="fa fa-map-marked-alt me-2"></i>Buka Peta</a>
-        </div>
-    </nav>
-    <!-- Navbar End -->
 
-    <!-- 404 Start -->
-    <div class="container-xxl error-page wow fadeInUp" data-wow-delay="0.1s">
-        <div class="container py-5">
-            <div class="row justify-content-center">
-                <div class="col-lg-7 text-center">
-                    <span class="section-kicker">Error 404 &bull; Koordinat Tidak Ditemukan</span>
-                    <div class="error-code">404</div>
-                    <h2 class="display-6 mb-3">Sinyal Halaman Tidak Ditemukan</h2>
-                    <p class="text-secondary mb-4">
-                        Halaman atau data spasial yang Anda tuju tidak berada dalam cakupan koordinat portal GeoSignal Jateng.
-                    </p>
-                    <div class="d-flex flex-wrap gap-2 justify-content-center">
-                        <a href="index.html" class="btn btn-primary px-4">Kembali ke Beranda Utama</a>
-                        <a href="peta/index.html" class="btn btn-outline-primary px-4">Buka Peta Interaktif</a>
-                    </div>
+    <!-- Navbar Start -->
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a href="index.html" class="navbar-brand d-flex align-items-center gap-2">
+                    <span class="brand-mark"><i class="bi bi-broadcast"></i></span>
+                    <span class="brand-copy">
+                        <span class="brand-name">GeoSignal <span>Jateng</span></span>
+                        <span class="brand-sub">Portal GIS Telekomunikasi</span>
+                    </span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Buka menu navigasi">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Beranda</a></li>
+                        <li class="nav-item"><a href="index.html#peta-section" class="nav-link">Peta</a></li>
+                        <li class="nav-item"><a href="index.html#tabel-section" class="nav-link">Data 35 Wilayah</a></li>
+                        <li class="nav-item"><a href="analisis.html" class="nav-link">Tipologi</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">Metodologi</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Peneliti</a></li>
+                    </ul>
+                    <a href="peta/index.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm ms-lg-3 mt-3 mt-lg-0">
+                        Buka Web GIS <i class="bi bi-arrow-right"></i>
+                    </a>
                 </div>
             </div>
+        </nav>
+    </header>
+    <!-- Navbar End -->
+
+
+    <!-- 404 Start -->
+    <main class="error-page">
+        <div class="container">
+            <div class="error-code">404</div>
+            <h1 class="h3 mt-3 mb-2" style="font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; letter-spacing: -.028em;">Sinyal Halaman Tidak Ditemukan</h1>
+            <p class="txt-sm mx-auto mb-4" style="max-width: 52ch;">
+                Halaman atau data spasial yang Anda tuju tidak berada dalam cakupan koordinat portal GeoSignal Jateng.
+            </p>
+            <div class="page-actions justify-content-center">
+                <a href="index.html" class="btn btn-primary">Kembali ke Beranda <i class="bi bi-arrow-right"></i></a>
+                <a href="peta/index.html" target="_blank" rel="noopener" class="btn btn-outline-primary">Buka Peta Interaktif</a>
+            </div>
         </div>
-    </div>
+    </main>
     <!-- 404 End -->
+
+
+
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
 </body>
+
 </html>

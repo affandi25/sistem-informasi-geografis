@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Metodologi & Data - GeoSignal Jateng</title>
+    <title>Metodologi &amp; Data - GeoSignal Jateng</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="Metodologi SIG, Analisis Multitemporal, QGIS Table Join, BPS Jawa Tengah 4G 5G" name="keywords">
     <meta content="Metodologi analisis geospasial multitemporal ketersediaan jaringan 4G/5G tingkat desa di Jawa Tengah berbasis QGIS dan data sekunder BPS." name="description">
@@ -11,366 +11,339 @@
     <!-- Favicon -->
     <link href="img/favicon.svg" rel="icon" type="image/svg+xml">
 
-    <!-- Editorial Kartografi: serif display + grotesk + mono -->
+    <!-- Plus Jakarta Sans: display 800/700, teks 500/400 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Hanken+Grotesk:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Editorial stylesheet (layered over Bootstrap) -->
-    <link href="css/editorial.css" rel="stylesheet">
+    <!-- GeoSignal design system -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link href="css/app.css" rel="stylesheet">
 </head>
 
 <body>
+
     <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0 shadow-sm">
-        <a href="index.html" class="navbar-brand d-flex align-items-center">
-            <h2 class="m-0 fw-bold">
-                <i class="fa fa-broadcast-tower text-primary me-2"></i>GeoSignal <span class="text-primary">Jateng</span>
-            </h2>
-        </a>
-        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarCollapse">
-            <div class="navbar-nav ms-auto py-3 py-lg-0">
-                <a href="index.html" class="nav-item nav-link">Beranda</a>
-                <a href="index.html#tabel-section" class="nav-item nav-link">Tabel Data</a>
-                <a href="about.html" class="nav-item nav-link active">Metodologi &amp; Data</a>
-                <a href="analisis.html" class="nav-item nav-link">Analisis Tipologi</a>
-                <a href="contact.html" class="nav-item nav-link">Peneliti &amp; Rekomendasi</a>
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a href="index.html" class="navbar-brand d-flex align-items-center gap-2">
+                    <span class="brand-mark"><i class="bi bi-broadcast"></i></span>
+                    <span class="brand-copy">
+                        <span class="brand-name">GeoSignal <span>Jateng</span></span>
+                        <span class="brand-sub">Portal GIS Telekomunikasi</span>
+                    </span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Buka menu navigasi">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Beranda</a></li>
+                        <li class="nav-item"><a href="index.html#peta-section" class="nav-link">Peta</a></li>
+                        <li class="nav-item"><a href="index.html#tabel-section" class="nav-link">Data 35 Wilayah</a></li>
+                        <li class="nav-item"><a href="analisis.html" class="nav-link">Tipologi</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link active">Metodologi</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Peneliti</a></li>
+                    </ul>
+                    <a href="peta/index.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm ms-lg-3 mt-3 mt-lg-0">
+                        Buka Web GIS <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
             </div>
-            <a href="peta/index.html" target="_blank" class="btn btn-primary py-2 px-4 d-none d-lg-block ms-3">
-                <i class="fa fa-map-marked-alt me-2"></i>Buka Peta
-            </a>
-        </div>
-    </nav>
+        </nav>
+    </header>
     <!-- Navbar End -->
 
 
-    <!-- Page Header Start (Masthead editorial) -->
-    <div class="container-fluid page-header wow fadeIn" data-wow-delay="0.1s">
-        <div class="container position-relative" style="z-index: 2;">
-            <div class="page-header-meta">
-                <i class="fa fa-cogs me-2"></i> Metodologi Penelitian &bull; Pendekatan Deskriptif Spasial
-            </div>
-            <h1 class="fw-bold mb-2">Metodologi &amp; Sumber Data Analisis</h1>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb justify-content-center text-uppercase fs-7">
-                    <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Metodologi &amp; Data</li>
-                </ol>
-            </nav>
+    <!-- Masthead Start -->
+    <section class="hero hero--page">
+        <div class="container hero-inner">
+            <ol class="crumb">
+                <li><a href="index.html">Beranda</a></li>
+                <li aria-current="page">Metodologi &amp; Data</li>
+            </ol>
+            <h1 class="hero-title">Metodologi &amp; Sumber Data Analisis</h1>
+            <p class="hero-lead">
+                Pendekatan deskriptif kuantitatif berbasis analisis spasial multitemporal: data publikasi BPS dipadukan dengan poligon administrasi 35 kabupaten/kota di Quantum GIS.
+            </p>
         </div>
-    </div>
-    <!-- Page Header End -->
+    </section>
+    <!-- Masthead End -->
 
 
-    <!-- Latar Belakang & Urgensi Start -->
-    <div class="container-xxl py-5">
+    <!-- Latar Belakang Start -->
+    <section class="section">
         <div class="container">
-            <div class="row g-5 align-items-center">
-                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <span class="section-kicker"><i class="fa fa-book-reader me-1"></i> Latar Belakang Riset (BAB I)</span>
-                    <h2 class="display-6 fw-bold text-dark mb-3">Urgensi Pemerataan Jaringan 4G/5G Desa</h2>
-                    <p class="text-secondary leading-relaxed mb-3">
-                        Jaringan internet dan sinyal telepon seluler memiliki peran krusial dalam mendukung komunikasi, percepatan ekonomi digital, akses pendidikan, dan efisiensi pelayanan publik. Seiring melonjaknya kebutuhan akses data cepat, jaringan generasi 4G dan 5G semakin dituntut untuk hadir merata di wilayah pedesaan maupun perkotaan.
-                    </p>
-                    <p class="text-secondary leading-relaxed mb-3">
-                        Namun, kondisi geografis Provinsi Jawa Tengah yang beragam (membentang dari dataran pesisir utara dan selatan hingga jajaran pegunungan dan perbukitan terjal) menjadi tantangan besar bagi perambatan gelombang radio seluler (Adrianto &amp; Herlambang, 2022). Akibatnya, perubahan ketersediaan sinyal tidak berlangsung seragam di seluruh wilayah.
-                    </p>
-                    <div class="callout-card p-3 mb-3">
-                        <div class="d-flex align-items-center">
-                            <i class="fa fa-chart-line text-primary fa-2x me-3"></i>
-                            <div>
-                                <h6 class="fw-bold mb-1">Pertumbuhan Agregat Jawa Tengah (2024–2025)</h6>
-                                <p class="small text-muted mb-0">
-                                    Total desa penerima sinyal 4G/5G meningkat dari <strong>8.316 desa (2024)</strong> menjadi <strong>8.333 desa (2025)</strong>, atau bertambah <strong>+17 desa</strong> se-Provinsi Jawa Tengah.
-                                </p>
-                            </div>
-                        </div>
+            <div class="row g-4 g-lg-5 align-items-start">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="section-head">
+                        <h2>Urgensi Pemerataan Jaringan 4G/5G Desa</h2>
                     </div>
-                </div>
-
-                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="card border-0 shadow-lg rounded-4 p-4 bg-dark text-white">
-                        <div class="card-header bg-transparent border-bottom border-light border-opacity-10 pb-3">
-                            <h5 class="text-info mb-0"><i class="fa fa-book-open me-2"></i>Kajian Teoritis &amp; Landasan Ilmiah</h5>
-                        </div>
-                        <div class="card-body p-0 pt-3">
-                            <div class="mb-3 pb-3 border-bottom border-light border-opacity-10">
-                                <h6 class="fw-bold text-white mb-1"><i class="fa fa-map-marked-alt text-primary me-2"></i>Sistem Informasi Geografis (SIG)</h6>
-                                <p class="small text-light opacity-75 mb-0">
-                                    SIG digunakan untuk mengolah data berbasis lokasi spasial dan memvisualisasikan dinamika jangkauan sinyal ponsel dengan batas wilayah administrasi desa dan kabupaten secara presisi (Pangestu &amp; Sumarno, 2023).
-                                </p>
-                            </div>
-                            <div class="mb-3 pb-3 border-bottom border-light border-opacity-10">
-                                <h6 class="fw-bold text-white mb-1"><i class="fa fa-mountain text-warning me-2"></i>Pemetaan Daerah Krisis Sinyal</h6>
-                                <p class="small text-light opacity-75 mb-0">
-                                    SIG mempermudah identifikasi lokasi blank spot atau wilayah berbukit dengan pelemahan sinyal signifikan guna perencanaan penguat jaringan (Adrianto &amp; Herlambang, 2022).
-                                </p>
-                            </div>
-                            <div>
-                                <h6 class="fw-bold text-white mb-1"><i class="fa fa-balance-scale text-info me-2"></i>Ketimpangan Cakupan Kota vs Desa</h6>
-                                <p class="small text-light opacity-75 mb-0">
-                                    Pemasangan infrastruktur generasi terbaru seperti 5G cenderung teraglomerasi di pusat perkotaan, sehingga pemantauan geospasial berkala penting untuk mencegah melebarnya disparitas digital (Ambadar et al., 2023).
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Latar Belakang End -->
-
-
-    <!-- Sumber Data & Formulasi Start -->
-    <div class="container-xxl py-5 bg-light">
-        <div class="container">
-            <div class="section-lead mb-4 wow fadeInUp" data-wow-delay="0.1s">
-                <span class="section-kicker"><i class="fa fa-database me-1"></i> Sumber &amp; Variabel Penelitian</span>
-                <h2 class="display-6 fw-bold text-dark">Dua Sumber Data Utama</h2>
-                <p class="text-secondary small mb-0">
-                    Penelitian ini merupakan studi <em>non-reactive</em> menggunakan pendekatan deskriptif kuantitatif berbasis analisis spasial multitemporal periode 2024 dan 2025.
-                </p>
-            </div>
-
-            <div class="row g-4">
-                <!-- Data Spasial -->
-                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-primary text-white p-3 rounded-circle me-3">
-                                <i class="fa fa-layer-group fa-lg"></i>
-                            </div>
-                            <div>
-                                <h5 class="fw-bold mb-0">1. Data Spasial (Vektor Wilayah)</h5>
-                                <span class="badge bg-primary bg-opacity-10 text-primary">Format: Shapefile (.shp)</span>
-                            </div>
-                        </div>
-                        <p class="text-secondary small mb-3">
-                            Peta digital batas wilayah administrasi 35 Kabupaten/Kota di Provinsi Jawa Tengah berformat shapefile (*.shp). Data ini memuat geometri poligon batas wilayah resmi yang diakui pemerintah.
+                    <div class="prose mb-4">
+                        <p>
+                            Jaringan internet dan sinyal telepon seluler memiliki peran krusial dalam mendukung komunikasi, percepatan ekonomi digital, akses pendidikan, dan efisiensi pelayanan publik. Seiring melonjaknya kebutuhan akses data cepat, jaringan generasi 4G dan 5G semakin dituntut untuk hadir merata di wilayah pedesaan maupun perkotaan.
                         </p>
-                        <div class="bg-light p-3 rounded-3 small text-muted">
-                            <i class="fa fa-check-circle text-primary me-1"></i> Digunakan sebagai layer spasial dasar (*basemap*) pada kanvas kerja perangkat lunak Quantum GIS (QGIS).
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Data Non-Spasial -->
-                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.2s">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-success text-white p-3 rounded-circle me-3">
-                                <i class="fa fa-table fa-lg"></i>
-                            </div>
-                            <div>
-                                <h5 class="fw-bold mb-0">2. Data Non-Spasial (BPS Jateng)</h5>
-                                <span class="badge bg-success bg-opacity-10 text-success">Publikasi Resmi BPS</span>
-                            </div>
-                        </div>
-                        <p class="text-secondary small mb-3">
-                            Data tabular sekunder Badan Pusat Statistik (BPS) Provinsi Jawa Tengah mengenai <em>"Banyaknya Desa/Kelurahan menurut Kabupaten/Kota dan Penerimaan Sinyal Internet Telepon Seluler di Provinsi Jawa Tengah"</em> Tahun 2024 dan 2025, khusus pada variabel sinyal 4G/5G/LTE.
+                        <p>
+                            Namun, kondisi geografis Provinsi Jawa Tengah yang beragam (membentang dari dataran pesisir utara dan selatan hingga jajaran pegunungan dan perbukitan terjal) menjadi tantangan besar bagi perambatan gelombang radio seluler (Adrianto &amp; Herlambang, 2022). Akibatnya, perubahan ketersediaan sinyal tidak berlangsung seragam di seluruh wilayah.
                         </p>
-                        <div class="bg-light p-3 rounded-3 small text-muted">
-                            <i class="fa fa-calculator text-success me-1"></i> Dihitung nilai selisih perubahannya melalui formula matematis:
-                            <div class="fw-bold text-dark mt-1">&Delta; Desa 4G/5G = Desa<sub>2025</sub> &minus; Desa<sub>2024</sub></div>
-                        </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Sumber Data End -->
 
-
-    <!-- Flowchart & Alur Analisis Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <div class="section-lead mb-4 wow fadeInUp" data-wow-delay="0.1s">
-                <span class="section-kicker"><i class="fa fa-project-diagram me-1"></i> Diagram Alir Operasional (Gambar 1)</span>
-                <h2 class="display-6 fw-bold text-dark">Tahapan Alur Analisis Sistem Informasi Geografis</h2>
-                <p class="text-secondary small mb-0">
-                    Proses pengolahan geospasial disusun secara sistematis mulai dari pengumpulan data hingga menghasilkan visualisasi layout peta tematik di QGIS.
-                </p>
-            </div>
-
-            <div class="row g-5 align-items-center">
-                <!-- Diagram Visual (Gambar 1 dari artikel) -->
-                <div class="col-lg-6 wow fadeInUp text-center" data-wow-delay="0.1s">
-                    <div class="research-img-wrapper p-3">
-                        <img src="img/flowchart-analisis.png" alt="Flow Chart Alur Analisis Sistem Informasi Geografis" class="img-fluid rounded shadow-sm" style="max-height: 580px;">
-                        <div class="mt-2 text-muted small">
-                            <strong>Gambar 1.</strong> Flow Chart Alur Analisis Sistem Informasi Geografis (Affandi, 2026)
+                    <div class="callout d-flex gap-3">
+                        <span class="icon-tile"><i class="bi bi-graph-up"></i></span>
+                        <div>
+                            <h3 class="h-card">Pertumbuhan Agregat Jawa Tengah (2024&ndash;2025)</h3>
+                            <p class="txt-sm mb-0">
+                                Total desa penerima sinyal 4G/5G meningkat dari <strong>8.316 desa (2024)</strong> menjadi <strong>8.333 desa (2025)</strong>, atau bertambah <strong>+17 desa</strong> se-Provinsi Jawa Tengah.
+                            </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Penjelasan Langkah-Langkah Operasional -->
-                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="d-flex flex-column gap-4">
-                        <!-- Step 1 -->
-                        <div class="d-flex">
-                            <div class="flex-shrink-0 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-3" style="width: 45px; height: 45px;">
-                                1
-                            </div>
-                            <div>
-                                <h5 class="fw-bold text-dark mb-1">Identifikasi Kebutuhan Data</h5>
-                                <p class="text-secondary small mb-0">
-                                    Mengidentifikasi data spasial (peta batas wilayah administrasi Kab/Kota *.shp) dan data non-spasial ketersediaan sinyal 4G/5G dari BPS Jawa Tengah tahun 2024 dan 2025.
-                                </p>
-                            </div>
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                    <div class="card card--ink">
+                        <div class="card-header">
+                            <h2 class="card-title">Kajian Teoritis &amp; Landasan Ilmiah</h2>
                         </div>
-
-                        <!-- Step 2 -->
-                        <div class="d-flex">
-                            <div class="flex-shrink-0 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-3" style="width: 45px; height: 45px;">
-                                2
+                        <div class="card-body stack">
+                            <div class="d-flex gap-3">
+                                <span class="icon-tile"><i class="bi bi-map"></i></span>
+                                <div>
+                                    <h3 class="h-card">Sistem Informasi Geografis (SIG)</h3>
+                                    <p class="txt-xs mb-0">
+                                        SIG digunakan untuk mengolah data berbasis lokasi spasial dan memvisualisasikan dinamika jangkauan sinyal ponsel dengan batas wilayah administrasi desa dan kabupaten secara presisi (Pangestu &amp; Sumarno, 2023).
+                                    </p>
+                                </div>
                             </div>
-                            <div>
-                                <h5 class="fw-bold text-dark mb-1">Pengelompokan Data &amp; Tabel Selisih (&Delta;)</h5>
-                                <p class="text-secondary small mb-0">
-                                    Mempersiapkan shapefile dan menghitung selisih jumlah desa bersinyal 4G/5G tiap kabupaten/kota: <span class="fw-bold text-primary">&Delta; = Desa<sub>2025</sub> &minus; Desa<sub>2024</sub></span>.
-                                </p>
+                            <div class="d-flex gap-3">
+                                <span class="icon-tile"><i class="bi bi-geo-alt"></i></span>
+                                <div>
+                                    <h3 class="h-card">Pemetaan Daerah Krisis Sinyal</h3>
+                                    <p class="txt-xs mb-0">
+                                        SIG mempermudah identifikasi lokasi blank spot atau wilayah berbukit dengan pelemahan sinyal signifikan guna perencanaan penguat jaringan (Adrianto &amp; Herlambang, 2022).
+                                    </p>
+                                </div>
                             </div>
-                        </div>
-
-                        <!-- Step 3 -->
-                        <div class="d-flex">
-                            <div class="flex-shrink-0 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-3" style="width: 45px; height: 45px;">
-                                3
-                            </div>
-                            <div>
-                                <h5 class="fw-bold text-dark mb-1">Kombinasi Data melalui Table Join QGIS</h5>
-                                <p class="text-secondary small mb-0">
-                                    Menggabungkan data atribut tabel selisih ke dalam layer shapefile poligon batas kabupaten/kota di Quantum GIS menggunakan fungsi <em>Table Join</em> berbasis kunci nama wilayah.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Step 4 -->
-                        <div class="d-flex">
-                            <div class="flex-shrink-0 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-3" style="width: 45px; height: 45px;">
-                                4
-                            </div>
-                            <div>
-                                <h5 class="fw-bold text-dark mb-1">Klasifikasi Simbol &amp; Layouting Peta Tematik</h5>
-                                <p class="text-secondary small mb-2">
-                                    Mengklasifikasikan wilayah ke dalam 3 kelas visualisasi dan mengekspor peta ke dalam layout kartografi standar:
-                                </p>
-                                <div class="d-flex flex-wrap gap-2 small">
-                                    <span class="badge badge-peningkatan px-2 py-1"><i class="fa fa-circle me-1"></i> Hijau: &Delta; &gt; 0 (Peningkatan)</span>
-                                    <span class="badge badge-tetap px-2 py-1"><i class="fa fa-circle me-1"></i> Abu-Abu: &Delta; = 0 (Tetap)</span>
-                                    <span class="badge badge-penurunan px-2 py-1"><i class="fa fa-circle me-1"></i> Merah: &Delta; &lt; 0 (Penurunan)</span>
+                            <div class="d-flex gap-3">
+                                <span class="icon-tile"><i class="bi bi-people"></i></span>
+                                <div>
+                                    <h3 class="h-card">Ketimpangan Cakupan Kota vs Desa</h3>
+                                    <p class="txt-xs mb-0">
+                                        Pemasangan infrastruktur generasi terbaru seperti 5G cenderung teraglomerasi di pusat perkotaan, sehingga pemantauan geospasial berkala penting untuk mencegah melebarnya disparitas digital (Ambadar et al., 2023).
+                                    </p>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Latar Belakang End -->
 
-                    <div class="mt-4 pt-2">
-                        <a href="analisis.html" class="btn btn-primary py-2 px-4 shadow-sm" style="font-size: 0.88rem; font-weight: 600;">
-                            <i class="fa fa-chart-pie me-2"></i>Lanjut ke Pembahasan 3 Tipologi
+
+    <!-- Sumber Data Start -->
+    <section class="section section--tint">
+        <div class="container">
+            <div class="section-head" data-aos="fade-up">
+                <h2>Dua Sumber Data Utama</h2>
+                <p>Penelitian ini merupakan studi <em>non-reactive</em> menggunakan pendekatan deskriptif kuantitatif berbasis analisis spasial multitemporal periode 2024 dan 2025.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="zoom-in" data-aos-delay="0">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex gap-3 mb-3">
+                                <span class="icon-tile"><i class="bi bi-layers"></i></span>
+                                <div>
+                                    <h3 class="card-title">1. Data Spasial (Vektor Wilayah)</h3>
+                                    <p class="card-sub">Format: Shapefile (.shp)</p>
+                                </div>
+                            </div>
+                            <p class="txt-sm">
+                                Peta digital batas wilayah administrasi 35 Kabupaten/Kota di Provinsi Jawa Tengah berformat shapefile (*.shp). Data ini memuat geometri poligon batas wilayah resmi yang diakui pemerintah.
+                            </p>
+                            <div class="callout">
+                                <p class="txt-xs mb-0">
+                                    <i class="bi bi-check-circle text-peningkatan"></i>
+                                    Digunakan sebagai layer spasial dasar (<em>basemap</em>) pada kanvas kerja perangkat lunak Quantum GIS (QGIS).
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-lg-6" data-aos="zoom-in" data-aos-delay="120">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex gap-3 mb-3">
+                                <span class="icon-tile"><i class="bi bi-table"></i></span>
+                                <div>
+                                    <h3 class="card-title">2. Data Non-Spasial (BPS Jateng)</h3>
+                                    <p class="card-sub">Publikasi resmi Badan Pusat Statistik</p>
+                                </div>
+                            </div>
+                            <p class="txt-sm">
+                                Data tabular sekunder Badan Pusat Statistik (BPS) Provinsi Jawa Tengah mengenai <em>"Banyaknya Desa/Kelurahan menurut Kabupaten/Kota dan Penerimaan Sinyal Internet Telepon Seluler di Provinsi Jawa Tengah"</em> Tahun 2024 dan 2025, khusus pada variabel sinyal 4G/5G/LTE.
+                            </p>
+                            <div class="callout">
+                                <p class="txt-xs mb-1">
+                                    <i class="bi bi-calculator"></i>
+                                    Dihitung nilai selisih perubahannya melalui formula matematis:
+                                </p>
+                                <div class="txt-sm fw-bold text-ink">
+                                    &Delta; Desa 4G/5G = Desa<sub>2025</sub> &minus; Desa<sub>2024</sub>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Sumber Data End -->
+
+
+    <!-- Alur Analisis Start -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head" data-aos="fade-up">
+                <h2>Tahapan Alur Analisis Sistem Informasi Geografis</h2>
+                <p>Proses pengolahan geospasial disusun secara sistematis mulai dari pengumpulan data hingga menghasilkan visualisasi layout peta tematik di QGIS.</p>
+            </div>
+
+            <div class="row g-4 g-lg-5 align-items-start">
+                <div class="col-lg-6" data-aos="zoom-in">
+                    <figure class="card mb-0">
+                        <div class="card-body text-center">
+                            <img src="img/flowchart-analisis.png" alt="Flow chart alur analisis Sistem Informasi Geografis" class="img-fluid" style="max-height: 580px;">
+                        </div>
+                        <figcaption class="card-footer figure-note">
+                            <strong>Gambar 1.</strong> Flow chart alur analisis Sistem Informasi Geografis (Affandi, 2026)
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                    <ol class="flow">
+                        <li class="flow-item">
+                            <span class="flow-num">1</span>
+                            <div>
+                                <h3>Identifikasi Kebutuhan Data</h3>
+                                <p>Mengidentifikasi data spasial (peta batas wilayah administrasi Kab/Kota *.shp) dan data non-spasial ketersediaan sinyal 4G/5G dari BPS Jawa Tengah tahun 2024 dan 2025.</p>
+                            </div>
+                        </li>
+                        <li class="flow-item">
+                            <span class="flow-num">2</span>
+                            <div>
+                                <h3>Pengelompokan Data &amp; Tabel Selisih (&Delta;)</h3>
+                                <p>Mempersiapkan shapefile dan menghitung selisih jumlah desa bersinyal 4G/5G tiap kabupaten/kota: <strong class="text-primary">&Delta; = Desa<sub>2025</sub> &minus; Desa<sub>2024</sub></strong>.</p>
+                            </div>
+                        </li>
+                        <li class="flow-item">
+                            <span class="flow-num">3</span>
+                            <div>
+                                <h3>Kombinasi Data melalui Table Join QGIS</h3>
+                                <p>Menggabungkan data atribut tabel selisih ke dalam layer shapefile poligon batas kabupaten/kota di Quantum GIS menggunakan fungsi <em>Table Join</em> berbasis kunci nama wilayah.</p>
+                            </div>
+                        </li>
+                        <li class="flow-item">
+                            <span class="flow-num">4</span>
+                            <div>
+                                <h3>Klasifikasi Simbol &amp; Layouting Peta Tematik</h3>
+                                <p class="mb-2">Mengklasifikasikan wilayah ke dalam 3 kelas visualisasi dan mengekspor peta ke dalam layout kartografi standar:</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge badge-peningkatan"><i class="bi bi-circle"></i> &Delta; &gt; 0</span>
+                                    <span class="badge badge-tetap"><i class="bi bi-circle"></i> &Delta; = 0</span>
+                                    <span class="badge badge-penurunan"><i class="bi bi-circle"></i> &Delta; &lt; 0</span>
+                                </div>
+                            </div>
+                        </li>
+                    </ol>
+
+                    <div class="mt-4">
+                        <a href="analisis.html" class="btn btn-primary">
+                            Lanjut ke pembahasan 3 tipologi <i class="bi bi-arrow-right"></i>
                         </a>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- Flowchart End -->
+    </section>
+    <!-- Alur Analisis End -->
 
 
     <!-- Footer Start -->
-    <div class="container-fluid bg-dark text-light footer pt-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="container py-5">
-            <div class="row g-4 justify-content-between">
-                <!-- Kolom 1: Identitas Riset & Brand -->
-                <div class="col-lg-5 col-md-12">
-                    <h4 class="text-white mb-3">
-                        <i class="fa fa-broadcast-tower text-primary me-2"></i>GeoSignal Jateng
-                    </h4>
-                    <p class="small text-secondary mb-3 leading-relaxed">
-                        Sistem Informasi Geografis berbasis web untuk analisis dan visualisasi spasial dinamika ketersediaan sinyal telekomunikasi seluler 4G/5G tingkat desa/kelurahan di 35 kabupaten/kota Provinsi Jawa Tengah.
+    <footer id="site-footer" class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <a href="index.html" class="navbar-brand d-inline-flex align-items-center gap-2">
+                        <span class="brand-mark"><i class="bi bi-broadcast"></i></span>
+                        <span class="brand-copy">
+                            <span class="brand-name">GeoSignal <span>Jateng</span></span>
+                            <span class="brand-sub">Portal GIS Telekomunikasi</span>
+                        </span>
+                    </a>
+                    <p class="small mb-0 mt-3" style="max-width: 46ch;">
+                        Visualisasi spasial ketersediaan sinyal 4G/5G tingkat desa di 35 kabupaten/kota Jawa Tengah, disusun dari data BPS 2024&ndash;2025.
                     </p>
-                    <div class="d-inline-flex align-items-center bg-opacity-25 px-3 py-2 rounded-2 text-muted small">
-                        <i class="fa fa-graduation-cap text-primary me-2 fs-6"></i>
-                        <span>Program Studi Teknik Informatika &bull; FTI UPGRIS</span>
+                    <div class="footer-pills">
+                        <span class="footer-pill"><i class="bi bi-compass"></i>EPSG:32749</span>
+                        <span class="footer-pill"><i class="bi bi-globe"></i>WGS 84 / UTM 49S</span>
+                        <span class="footer-pill"><i class="bi bi-clipboard-data"></i>BPS Jateng 2024&ndash;2025</span>
                     </div>
                 </div>
 
-                <!-- Kolom 2: Sumber Data & Spesifikasi Geospasial -->
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="text-light mb-3">Data &amp; Spesifikasi Spasial</h5>
-                    <ul class="list-unstyled small text-secondary mb-0">
-                        <li class="mb-2">
-                            <i class="fa fa-database text-primary me-2"></i>
-                            <strong>Data Sekunder:</strong> BPS Provinsi Jawa Tengah (2024–2025)
-                        </li>
-                        <li class="mb-2">
-                            <i class="fa fa-map text-primary me-2"></i>
-                            <strong>Cakupan Spasial:</strong> 35 Kabupaten/Kota (8.562 Desa)
-                        </li>
-                        <li class="mb-2">
-                            <i class="fa fa-layer-group text-primary me-2"></i>
-                            <strong>Pemetaan &amp; GIS:</strong> Quantum GIS (qgis2web OpenLayers)
-                        </li>
-                        <li class="mb-0">
-                            <i class="fa fa-compass text-primary me-2"></i>
-                            <strong>Referensi Koordinat:</strong> WGS 84 / UTM Zona 49S
-                        </li>
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <h4>Afiliasi Akademik</h4>
+                    <ul>
+                        <li><a href="contact.html">Muhammad Yusuf Affandi</a></li>
+                        <li><span class="muted">Program Studi Teknik Informatika</span></li>
+                        <li><span class="muted">Fakultas Teknik dan Informatika</span></li>
+                        <li><a href="https://upgris.ac.id" target="_blank" rel="noopener">Universitas PGRI Semarang</a></li>
                     </ul>
                 </div>
 
-                <!-- Kolom 3: Peneliti & Korespondensi -->
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-light mb-3">Peneliti &amp; Korespondensi</h5>
-                    <p class="small text-secondary mb-2">
-                        <strong class="text-light d-block mb-1">Muhammad Yusuf Affandi</strong>
-                        Peneliti Utama / Mahasiswa Teknik Informatika UPGRIS
-                    </p>
-                    <p class="small text-secondary mb-3">
-                        <i class="fa fa-envelope text-primary me-2"></i>
-                        <a href="mailto:m.yusufaffandi76@gmail.com" class="text-secondary text-decoration-none">m.yusufaffandi76@gmail.com</a>
-                    </p>
-                    <a href="peta/index.html" target="_blank" class="btn btn-sm btn-outline-primary py-2 px-3">
-                        <i class="fa fa-external-link-alt me-1"></i> Buka Web GIS Layar Penuh
-                    </a>
+                <div class="col-lg-3 col-md-6 footer-col">
+                    <h4>Referensi &amp; Data</h4>
+                    <ul>
+                        <li><a href="about.html">Metodologi penelitian</a></li>
+                        <li><a href="analisis.html">Analisis tipologi</a></li>
+                        <li><a href="index.html#tabel-section">Data 35 wilayah</a></li>
+                        <li><a href="peta/index.html" target="_blank" rel="noopener">Web GIS layar penuh</a></li>
+                    </ul>
                 </div>
             </div>
-        </div>
 
-        <div class="container border-top border-secondary border-opacity-25 py-3">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small text-secondary">
-                <div>
-                    &copy; 2026 <strong class="text-light">GeoSignal Jateng</strong> &bull; Riset Publikasi Sistem Informasi Geografis (SIG).
-                </div>
-                <div>
-                    Universitas PGRI Semarang (UPGRIS)
-                </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 <strong>GeoSignal Jateng</strong> &middot; Riset publikasi Sistem Informasi Geografis</span>
+                <span>Jawa Tengah, Indonesia</span>
             </div>
         </div>
-    </div>
+    </footer>
     <!-- Footer End -->
 
 
+
+
     <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    <a href="#" class="back-to-top" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></a>
 
 
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
 
     <!-- Template Javascript -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script src="js/main.js"></script>
 </body>
 

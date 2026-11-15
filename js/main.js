@@ -1,29 +1,38 @@
 (function ($) {
     "use strict";
 
-    // Initiate WOW.js
-    new WOW().init();
+    // WOW.js hanya dijalankan bila pustakanya dimuat.
+    if (window.WOW) { new WOW().init(); }
 
-    // Sticky Navbar
+    // AOS (Animate On Scroll) dengan dukungan prefers-reduced-motion.
+    if (window.AOS) {
+        document.documentElement.classList.add('aos-ready');
+        AOS.init({
+            duration: 650,
+            easing: 'ease-out-cubic',
+            once: false,
+            mirror: true,
+            offset: 60,
+            disable: function () {
+                return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            }
+        });
+    }
+
+    // Sticky Navbar + tombol kembali ke atas
     $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
+        var y = $(this).scrollTop();
+        if (y > 300) {
             $('.sticky-top').addClass('shadow-sm').css('top', '0px');
         } else {
             $('.sticky-top').removeClass('shadow-sm').css('top', '-100px');
         }
+        $('.back-to-top').toggleClass('is-visible', y > 600);
     });
-    
-    // Back to top button
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
-            $('.back-to-top').fadeIn('slow');
-        } else {
-            $('.back-to-top').fadeOut('slow');
-        }
-    });
-    $('.back-to-top').click(function () {
-        $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
-        return false;
+
+    $('.back-to-top').click(function (e) {
+        e.preventDefault();
+        window.scrollTo(0, 0); // html { scroll-behavior: smooth } yang menganimasikan
     });
 
 })(jQuery);

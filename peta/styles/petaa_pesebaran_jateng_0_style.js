@@ -2,25 +2,25 @@ var size = 0;
 var placement = 'point';
 function categories_petaa_pesebaran_jateng_0(feature, value, size, resolution, labelText,
                        labelFont, labelFill) {
-// Editorial Kartografi palette — mirrors css/editorial.css tokens.
-var border_style = {color: 'rgba(12,23,34,0.34)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.8};
+// Palet selaras css/app.css: biru peningkatan, teal tetap, merah penurunan.
+var border_style = {color: 'rgba(255,255,255,0.6)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 1};
                 switch(value.toString()) {case 'peningkatan':
                     return [ new ol.style.Style({
-        stroke: new ol.style.Stroke(border_style), fill: new ol.style.Fill({color: 'rgba(22,112,90,1.0)'}),
+        stroke: new ol.style.Stroke(border_style), fill: new ol.style.Fill({color: 'rgba(0,80,203,1.0)'}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement)
     })];
                     break;
 case 'penurunan':
                     return [ new ol.style.Style({
-        stroke: new ol.style.Stroke(border_style), fill: new ol.style.Fill({color: 'rgba(169,78,39,1.0)'}),
+        stroke: new ol.style.Stroke(border_style), fill: new ol.style.Fill({color: 'rgba(186,26,26,1.0)'}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement)
     })];
                     break;
 case 'tetap':
                     return [ new ol.style.Style({
-        stroke: new ol.style.Stroke(border_style), fill: new ol.style.Fill({color: 'rgba(92,105,117,1.0)'}),
+        stroke: new ol.style.Stroke(border_style), fill: new ol.style.Fill({color: 'rgba(0,96,131,1.0)'}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement)
     })];
@@ -34,8 +34,8 @@ var style_petaa_pesebaran_jateng_0 = function(feature, resolution){
     var value = feature.get("kategori");
     var labelText = "";
     size = 0;
-    var labelFont = "9.75px \'MS Shell Dlg 2\', sans-serif";
-    var labelFill = "rgba(0, 0, 0, 1)";
+    var labelFont = "10px \'Plus Jakarta Sans\', sans-serif";
+    var labelFill = "rgba(255, 255, 255, 1)";
     var textAlign = "left";
     var offsetX = 8;
     var offsetY = 3;

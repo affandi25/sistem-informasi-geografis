@@ -11,129 +11,137 @@
     <!-- Favicon -->
     <link href="img/favicon.svg" rel="icon" type="image/svg+xml">
 
-    <!-- Editorial Kartografi: serif display + grotesk + mono -->
+    <!-- Plus Jakarta Sans: display 800/700, teks 500/400 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Hanken+Grotesk:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Editorial stylesheet (layered over Bootstrap) -->
-    <link href="css/editorial.css" rel="stylesheet">
+    <!-- GeoSignal design system -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link href="css/app.css" rel="stylesheet">
 </head>
 
 <body>
+
     <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0 shadow-sm">
-        <a href="index.html" class="navbar-brand d-flex align-items-center">
-            <h2 class="m-0 fw-bold">
-                <i class="fa fa-broadcast-tower text-primary me-2"></i>GeoSignal <span class="text-primary">Jateng</span>
-            </h2>
-        </a>
-        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarCollapse">
-            <div class="navbar-nav ms-auto py-3 py-lg-0">
-                <a href="index.html" class="nav-item nav-link">Beranda</a>
-                <a href="index.html#tabel-section" class="nav-item nav-link">Tabel Data</a>
-                <a href="about.html" class="nav-item nav-link">Metodologi &amp; Data</a>
-                <a href="analisis.html" class="nav-item nav-link">Analisis Tipologi</a>
-                <a href="contact.html" class="nav-item nav-link active">Peneliti &amp; Rekomendasi</a>
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a href="index.html" class="navbar-brand d-flex align-items-center gap-2">
+                    <span class="brand-mark"><i class="bi bi-broadcast"></i></span>
+                    <span class="brand-copy">
+                        <span class="brand-name">GeoSignal <span>Jateng</span></span>
+                        <span class="brand-sub">Portal GIS Telekomunikasi</span>
+                    </span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Buka menu navigasi">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Beranda</a></li>
+                        <li class="nav-item"><a href="index.html#peta-section" class="nav-link">Peta</a></li>
+                        <li class="nav-item"><a href="index.html#tabel-section" class="nav-link">Data 35 Wilayah</a></li>
+                        <li class="nav-item"><a href="analisis.html" class="nav-link">Tipologi</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">Metodologi</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link active">Peneliti</a></li>
+                    </ul>
+                    <a href="peta/index.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm ms-lg-3 mt-3 mt-lg-0">
+                        Buka Web GIS <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
             </div>
-            <a href="peta/index.html" target="_blank" class="btn btn-primary py-2 px-4 d-none d-lg-block ms-3">
-                <i class="fa fa-map-marked-alt me-2"></i>Buka Peta
-            </a>
-        </div>
-    </nav>
+        </nav>
+    </header>
     <!-- Navbar End -->
 
 
-    <!-- Page Header Start (Masthead editorial) -->
-    <div class="container-fluid page-header wow fadeIn" data-wow-delay="0.1s">
-        <div class="container position-relative" style="z-index: 2;">
-            <div class="page-header-meta">
-                <i class="fa fa-lightbulb me-2"></i> Rekomendasi Kebijakan &amp; Profil Peneliti
-            </div>
-            <h1 class="fw-bold mb-2">Kesimpulan, Rekomendasi &amp; Kontak</h1>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb justify-content-center text-uppercase fs-7">
-                    <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Peneliti &amp; Rekomendasi</li>
-                </ol>
-            </nav>
+    <!-- Masthead Start -->
+    <section class="hero hero--page">
+        <div class="container hero-inner">
+            <ol class="crumb">
+                <li><a href="index.html">Beranda</a></li>
+                <li aria-current="page">Peneliti &amp; Rekomendasi</li>
+            </ol>
+            <h1 class="hero-title">Kesimpulan, Rekomendasi &amp; Kontak</h1>
+            <p class="hero-lead">
+                Sintesis hasil riset geospasial, dua rekomendasi kebijakan untuk pemangku kepentingan, serta kanal korespondensi ilmiah peneliti.
+            </p>
         </div>
-    </div>
-    <!-- Page Header End -->
+    </section>
+    <!-- Masthead End -->
 
 
     <!-- Kesimpulan Start -->
-    <div class="container-xxl py-5">
+    <section class="section">
         <div class="container">
-            <div class="row g-5 align-items-center">
-                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <span class="section-kicker"><i class="fa fa-book-reader me-1"></i> Sintesis Hasil Riset (BAB IV)</span>
-                    <h2 class="display-6 fw-bold text-dark mb-3">Sintesis Hasil Riset Geospasial</h2>
-                    <p class="text-secondary leading-relaxed mb-3">
-                        Penerapan <strong>Peta Perubahan 2024–2025</strong> sebagai visualisasi utama terbukti efektif secara metodologis dalam menganalisis dinamika spasial ketersediaan sinyal 4G/5G tingkat desa di Jawa Tengah tanpa memicu redundansi kartografis.
-                    </p>
-                    <p class="text-secondary leading-relaxed mb-3">
-                        Dari total 35 kabupaten/kota yang dianalisis:
-                    </p>
-                    <div class="d-flex flex-column gap-2 mb-3">
-                        <div class="callout-card callout-peningkatan d-flex align-items-center p-3">
-                            <i class="fa fa-arrow-up text-success me-3"></i>
-                            <div>
-                                <span class="fw-bold text-dark">15 Daerah (42,86%)</span> mengalami peningkatan desa bersinyal 4G/5G.
-                            </div>
+            <div class="row g-4 g-lg-5 align-items-start">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="section-head">
+                        <h2>Sintesis Hasil Riset Geospasial</h2>
+                    </div>
+                    <div class="prose mb-3">
+                        <p>
+                            Penerapan <strong>Peta Perubahan 2024&ndash;2025</strong> sebagai visualisasi utama terbukti efektif secara metodologis dalam menganalisis dinamika spasial ketersediaan sinyal 4G/5G tingkat desa di Jawa Tengah tanpa memicu redundansi kartografis.
+                        </p>
+                        <p>Dari total 35 kabupaten/kota yang dianalisis:</p>
+                    </div>
+
+                    <div class="stack">
+                        <div class="callout callout--up d-flex align-items-center gap-3">
+                            <i class="bi bi-arrow-up-circle text-peningkatan" style="font-size: 1.25rem;"></i>
+                            <p class="txt-sm mb-0">
+                                <strong>15 daerah (42,86%)</strong> mengalami peningkatan desa bersinyal 4G/5G.
+                            </p>
                         </div>
-                        <div class="callout-card callout-tetap d-flex align-items-center p-3">
-                            <i class="fa fa-minus text-secondary me-3"></i>
-                            <div>
-                                <span class="fw-bold text-dark">11 Daerah (31,43%)</span> berada pada kondisi tetap/stabil (termasuk 6 kota 100% jenuh).
-                            </div>
+                        <div class="callout callout--flat d-flex align-items-center gap-3">
+                            <i class="bi bi-dash-circle text-tetap" style="font-size: 1.25rem;"></i>
+                            <p class="txt-sm mb-0">
+                                <strong>11 daerah (31,43%)</strong> berada pada kondisi tetap/stabil, termasuk 6 kota 100% jenuh.
+                            </p>
                         </div>
-                        <div class="callout-card callout-penurunan d-flex align-items-center p-3">
-                            <i class="fa fa-arrow-down text-danger me-3"></i>
-                            <div>
-                                <span class="fw-bold text-dark">9 Daerah (25,71%)</span> mengalami penurunan kualitas tangkapan sinyal dominan.
-                            </div>
+                        <div class="callout callout--down d-flex align-items-center gap-3">
+                            <i class="bi bi-arrow-down-circle text-penurunan" style="font-size: 1.25rem;"></i>
+                            <p class="txt-sm mb-0">
+                                <strong>9 daerah (25,71%)</strong> mengalami penurunan kualitas tangkapan sinyal dominan.
+                            </p>
                         </div>
                     </div>
-                    <p class="small text-muted mb-0">
-                        *Kesenjangan infrastruktur nirkabel masih terjadi antara kawasan perkotaan yang telah mencapai cakupan penuh dengan wilayah pedesaan berkarakteristik topografi perbukitan (Ambadar et al., 2023; BPS, 2024b).
+
+                    <p class="figure-note mt-3 mb-0">
+                        Kesenjangan infrastruktur nirkabel masih terjadi antara kawasan perkotaan yang telah mencapai cakupan penuh dengan wilayah pedesaan berkarakteristik topografi perbukitan (Ambadar et al., 2023; BPS, 2024b).
                     </p>
                 </div>
 
-                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="card border-0 shadow-lg rounded-4 p-4 bg-dark text-white">
-                        <div class="card-header bg-transparent border-bottom border-light border-opacity-10 pb-3">
-                            <h5 class="text-warning mb-0"><i class="fa fa-lightbulb me-2"></i>Dua Rekomendasi Strategis</h5>
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                    <div class="card card--ink h-100">
+                        <div class="card-header d-flex align-items-center gap-3">
+                            <span class="icon-tile icon-tile--sm"><i class="bi bi-lightbulb"></i></span>
+                            <h2 class="card-title">Dua Rekomendasi Strategis</h2>
                         </div>
-                        <div class="card-body p-0 pt-3">
-                            <!-- Rekomendasi 1 -->
-                            <div class="mb-4 pb-3 border-bottom border-light border-opacity-10">
-                                <div class="d-flex align-items-center mb-2">
-                                    <span class="badge bg-danger me-2">SARAN 1</span>
-                                    <h6 class="text-white fw-bold mb-0">Bagi Pemda &amp; Operator Telekomunikasi</h6>
+                        <div class="card-body stack">
+                            <div>
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="badge badge-onink">Saran 1</span>
+                                    <h3 class="h-card mb-0">Bagi Pemda &amp; Operator Telekomunikasi</h3>
                                 </div>
-                                <p class="small text-light opacity-80 leading-relaxed mb-0">
-                                    Daerah berkategori merah (terutama <strong>Kabupaten Kendal, Temanggung, dan Blora</strong>) perlu diprioritaskan dalam program audit krisis sinyal serta penambahan menara penguat mikro (<strong>microcell / repeater</strong>) guna menembus rintangan kontur alam dan bayangan bukit (Adrianto &amp; Herlambang, 2022).
+                                <p class="txt-sm mb-0">
+                                    Daerah berkategori penurunan (terutama <strong>Kabupaten Kendal, Temanggung, dan Blora</strong>) perlu diprioritaskan dalam program audit krisis sinyal serta penambahan menara penguat mikro (<strong>microcell / repeater</strong>) guna menembus rintangan kontur alam dan bayangan bukit (Adrianto &amp; Herlambang, 2022).
                                 </p>
                             </div>
 
-                            <!-- Rekomendasi 2 -->
                             <div>
-                                <div class="d-flex align-items-center mb-2">
-                                    <span class="badge bg-primary me-2">SARAN 2</span>
-                                    <h6 class="text-white fw-bold mb-0">Bagi Penelitian SIG Selanjutnya</h6>
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="badge badge-onink">Saran 2</span>
+                                    <h3 class="h-card mb-0">Bagi Penelitian SIG Selanjutnya</h3>
                                 </div>
-                                <p class="small text-light opacity-80 leading-relaxed mb-0">
+                                <p class="txt-sm mb-0">
                                     Disarankan memadukan data penerimaan sinyal desa dengan pemodelan elevasi digital (<strong>Digital Elevation Model / DEM</strong>) dan titik koordinat spasial menara BTS fisik guna memetakan batas jangkauan layanan seluler secara tiga dimensi (Pangestu &amp; Sumarno, 2023).
                                 </p>
                             </div>
@@ -142,199 +150,178 @@
                 </div>
             </div>
         </div>
-    </div>
+    </section>
     <!-- Kesimpulan End -->
 
 
     <!-- Profil Peneliti & Form Kontak Start -->
-    <div class="container-xxl py-5 bg-light">
+    <section class="section section--tint">
         <div class="container">
-            <div class="row g-5">
-                <!-- Profil Penulis -->
-                <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
-                        <span class="section-kicker"><i class="fa fa-user me-1"></i> Peneliti Utama</span>
-                        <h3 class="fw-bold text-dark mb-1">Muhammad Yusuf Affandi</h3>
-                        <p class="text-primary fw-semibold small mb-4">
-                            Program Studi Teknik Informatika, Fakultas Teknik dan Informatika
-                        </p>
-
-                        <div class="d-flex flex-column gap-3 mb-4">
-                            <div class="d-flex align-items-start">
-                                <div class="bg-primary text-white p-2 rounded-circle me-3 mt-1">
-                                    <i class="fa fa-university fa-sm"></i>
-                                </div>
-                                <div>
-                                    <div class="small text-muted">Institusi Pendidikan:</div>
-                                    <div class="fw-semibold text-dark">Universitas PGRI Semarang (UPGRIS)</div>
-                                </div>
+            <div class="row g-4 g-lg-5 align-items-start">
+                <div class="col-lg-5" data-aos="zoom-in">
+                    <article class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-3">
+                            <span class="icon-tile icon-tile--sm"><i class="bi bi-person-badge"></i></span>
+                            <div>
+                                <h2 class="card-title">Muhammad Yusuf Affandi</h2>
+                                <p class="card-sub">Peneliti utama</p>
                             </div>
-
-                            <div class="d-flex align-items-start">
-                                <div class="bg-primary text-white p-2 rounded-circle me-3 mt-1">
-                                    <i class="fa fa-map-marker-alt fa-sm"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="kv">
+                                <div class="kv-row">
+                                    <span class="icon-tile icon-tile--sm"><i class="bi bi-award"></i></span>
+                                    <div>
+                                        <span class="kv-label">Institusi Pendidikan</span>
+                                        <span class="kv-value">Universitas PGRI Semarang (UPGRIS)</span>
+                                        <span class="txt-xs">Program Studi Teknik Informatika, Fakultas Teknik dan Informatika</span>
+                                    </div>
                                 </div>
-                                <div>
-                                    <div class="small text-muted">Alamat Kampus:</div>
-                                    <div class="fw-semibold text-dark">Jl. Sidodadi Timur, Dokter Cipto No. 24, Semarang</div>
+                                <div class="kv-row">
+                                    <span class="icon-tile icon-tile--sm"><i class="bi bi-geo-alt"></i></span>
+                                    <div>
+                                        <span class="kv-label">Alamat Kampus</span>
+                                        <span class="kv-value">Jl. Sidodadi Timur, Dokter Cipto No. 24, Semarang</span>
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div class="d-flex align-items-start">
-                                <div class="bg-primary text-white p-2 rounded-circle me-3 mt-1">
-                                    <i class="fa fa-envelope fa-sm"></i>
-                                </div>
-                                <div>
-                                    <div class="small text-muted">Email Korespondensi:</div>
-                                    <div class="fw-semibold text-dark">
-                                        <a href="mailto:m.yusufaffandi76@gmail.com" class="text-primary text-decoration-none">m.yusufaffandi76@gmail.com</a>
+                                <div class="kv-row">
+                                    <span class="icon-tile icon-tile--sm"><i class="bi bi-envelope"></i></span>
+                                    <div>
+                                        <span class="kv-label">Email Korespondensi</span>
+                                        <a href="mailto:m.yusufaffandi76@gmail.com" class="kv-value text-primary">m.yusufaffandi76@gmail.com</a>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="p-3 bg-light rounded-3 border small text-muted mt-auto">
-                            <i class="fa fa-quote-left text-primary me-2"></i>
-                            Karya ini disusun sebagai kontribusi pemetaan geospasial terhadap pemerataan infrastruktur telekomunikasi digital nirkabel di Provinsi Jawa Tengah.
+                            <div class="callout mt-4">
+                                <p class="txt-xs mb-0">
+                                    Karya ini disusun sebagai kontribusi pemetaan geospasial terhadap pemerataan infrastruktur telekomunikasi digital nirkabel di Provinsi Jawa Tengah.
+                                </p>
+                            </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
 
-                <!-- Form Korespondensi / Kirim Masukan -->
-                <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="card border-0 shadow-sm rounded-4 p-4 p-lg-5 bg-white h-100">
-                        <span class="section-kicker"><i class="fa fa-comments me-1"></i> Diskusi Akademik &amp; Umpan Balik</span>
-                        <h3 class="fw-bold text-dark mb-2">Kirim Pesan / Usulan Data</h3>
-                        <p class="text-secondary small mb-4">
-                            Silakan sampaikan pertanyaan ilmiah, usulan kolaborasi riset spasial, atau masukan terkait dinamika sinyal seluler di daerah Anda.
-                        </p>
-
-                        <form id="contact-form">
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <div class="form-floating">
-                                        <input type="text" class="form-control" id="name" placeholder="Nama Lengkap" required>
-                                        <label for="name">Nama Lengkap</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-floating">
-                                        <input type="email" class="form-control" id="email" placeholder="Alamat Email" required>
-                                        <label for="email">Alamat Email</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <input type="text" class="form-control" id="subject" placeholder="Subjek / Institusi" required>
-                                        <label for="subject">Subjek / Asal Instansi</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <textarea class="form-control" placeholder="Tuliskan pesan Anda" id="message" style="height: 140px;" required></textarea>
-                                        <label for="message">Tuliskan pesan atau saran Anda...</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <button class="btn btn-primary py-3 px-5 w-100 shadow-sm" type="submit">
-                                        <i class="fa fa-paper-plane me-2"></i>Kirim Pesan Korespondensi
-                                    </button>
-                                </div>
+                <div class="col-lg-7" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-3">
+                            <span class="icon-tile icon-tile--sm"><i class="bi bi-envelope"></i></span>
+                            <div>
+                                <h2 class="card-title">Kirim Pesan / Usulan Data</h2>
+                                <p class="card-sub">Diskusi akademik &amp; umpan balik</p>
                             </div>
-                        </form>
+                        </div>
+                        <div class="card-body">
+                            <p class="txt-sm mb-4">
+                                Silakan sampaikan pertanyaan ilmiah, usulan kolaborasi riset spasial, atau masukan terkait dinamika sinyal seluler di daerah Anda.
+                            </p>
+
+                            <form id="contact-form">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control" id="name" placeholder="Nama Lengkap" required>
+                                            <label for="name">Nama Lengkap</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="email" placeholder="Alamat Email" required>
+                                            <label for="email">Alamat Email</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control" id="subject" placeholder="Subjek / Institusi" required>
+                                            <label for="subject">Subjek / Asal Instansi</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <textarea class="form-control" placeholder="Tuliskan pesan Anda" id="message" style="height: 140px;" required></textarea>
+                                            <label for="message">Tuliskan pesan atau saran Anda...</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn-primary w-100" type="submit">
+                                            Kirim Pesan Korespondensi <i class="bi bi-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
     <!-- Profil Peneliti & Form Kontak End -->
 
 
     <!-- Footer Start -->
-    <div class="container-fluid bg-dark text-light footer pt-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="container py-5">
-            <div class="row g-4 justify-content-between">
-                <!-- Kolom 1: Identitas Riset & Brand -->
-                <div class="col-lg-5 col-md-12">
-                    <h4 class="text-white mb-3">
-                        <i class="fa fa-broadcast-tower text-primary me-2"></i>GeoSignal Jateng
-                    </h4>
-                    <p class="small text-secondary mb-3 leading-relaxed">
-                        Sistem Informasi Geografis berbasis web untuk analisis dan visualisasi spasial dinamika ketersediaan sinyal telekomunikasi seluler 4G/5G tingkat desa/kelurahan di 35 kabupaten/kota Provinsi Jawa Tengah.
+    <footer id="site-footer" class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <a href="index.html" class="navbar-brand d-inline-flex align-items-center gap-2">
+                        <span class="brand-mark"><i class="bi bi-broadcast"></i></span>
+                        <span class="brand-copy">
+                            <span class="brand-name">GeoSignal <span>Jateng</span></span>
+                            <span class="brand-sub">Portal GIS Telekomunikasi</span>
+                        </span>
+                    </a>
+                    <p class="small mb-0 mt-3" style="max-width: 46ch;">
+                        Visualisasi spasial ketersediaan sinyal 4G/5G tingkat desa di 35 kabupaten/kota Jawa Tengah, disusun dari data BPS 2024&ndash;2025.
                     </p>
-                    <div class="d-inline-flex align-items-center bg-opacity-25 px-3 py-2 rounded-2 text-muted small">
-                        <i class="fa fa-graduation-cap text-primary me-2 fs-6"></i>
-                        <span>Program Studi Teknik Informatika &bull; FTI UPGRIS</span>
+                    <div class="footer-pills">
+                        <span class="footer-pill"><i class="bi bi-compass"></i>EPSG:32749</span>
+                        <span class="footer-pill"><i class="bi bi-globe"></i>WGS 84 / UTM 49S</span>
+                        <span class="footer-pill"><i class="bi bi-clipboard-data"></i>BPS Jateng 2024&ndash;2025</span>
                     </div>
                 </div>
 
-                <!-- Kolom 2: Sumber Data & Spesifikasi Geospasial -->
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="text-light mb-3">Data &amp; Spesifikasi Spasial</h5>
-                    <ul class="list-unstyled small text-secondary mb-0">
-                        <li class="mb-2">
-                            <i class="fa fa-database text-primary me-2"></i>
-                            <strong>Data Sekunder:</strong> BPS Provinsi Jawa Tengah (2024–2025)
-                        </li>
-                        <li class="mb-2">
-                            <i class="fa fa-map text-primary me-2"></i>
-                            <strong>Cakupan Spasial:</strong> 35 Kabupaten/Kota (8.562 Desa)
-                        </li>
-                        <li class="mb-2">
-                            <i class="fa fa-layer-group text-primary me-2"></i>
-                            <strong>Pemetaan &amp; GIS:</strong> Quantum GIS (qgis2web OpenLayers)
-                        </li>
-                        <li class="mb-0">
-                            <i class="fa fa-compass text-primary me-2"></i>
-                            <strong>Referensi Koordinat:</strong> WGS 84 / UTM Zona 49S
-                        </li>
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <h4>Afiliasi Akademik</h4>
+                    <ul>
+                        <li><a href="contact.html">Muhammad Yusuf Affandi</a></li>
+                        <li><span class="muted">Program Studi Teknik Informatika</span></li>
+                        <li><span class="muted">Fakultas Teknik dan Informatika</span></li>
+                        <li><a href="https://upgris.ac.id" target="_blank" rel="noopener">Universitas PGRI Semarang</a></li>
                     </ul>
                 </div>
 
-                <!-- Kolom 3: Peneliti & Korespondensi -->
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-light mb-3">Peneliti &amp; Korespondensi</h5>
-                    <p class="small text-secondary mb-2">
-                        <strong class="text-light d-block mb-1">Muhammad Yusuf Affandi</strong>
-                        Peneliti Utama / Mahasiswa Teknik Informatika UPGRIS
-                    </p>
-                    <p class="small text-secondary mb-3">
-                        <i class="fa fa-envelope text-primary me-2"></i>
-                        <a href="mailto:m.yusufaffandi76@gmail.com" class="text-secondary text-decoration-none">m.yusufaffandi76@gmail.com</a>
-                    </p>
-                    <a href="peta/index.html" target="_blank" class="btn btn-sm btn-outline-primary py-2 px-3">
-                        <i class="fa fa-external-link-alt me-1"></i> Buka Web GIS Layar Penuh
-                    </a>
+                <div class="col-lg-3 col-md-6 footer-col">
+                    <h4>Referensi &amp; Data</h4>
+                    <ul>
+                        <li><a href="about.html">Metodologi penelitian</a></li>
+                        <li><a href="analisis.html">Analisis tipologi</a></li>
+                        <li><a href="index.html#tabel-section">Data 35 wilayah</a></li>
+                        <li><a href="peta/index.html" target="_blank" rel="noopener">Web GIS layar penuh</a></li>
+                    </ul>
                 </div>
             </div>
-        </div>
 
-        <div class="container border-top border-secondary border-opacity-25 py-3">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small text-secondary">
-                <div>
-                    &copy; 2026 <strong class="text-light">GeoSignal Jateng</strong> &bull; Riset Publikasi Sistem Informasi Geografis (SIG).
-                </div>
-                <div>
-                    Universitas PGRI Semarang (UPGRIS)
-                </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 <strong>GeoSignal Jateng</strong> &middot; Riset publikasi Sistem Informasi Geografis</span>
+                <span>Jawa Tengah, Indonesia</span>
             </div>
         </div>
-    </div>
+    </footer>
     <!-- Footer End -->
 
 
+
+
     <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    <a href="#" class="back-to-top" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></a>
 
 
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
 
     <!-- Template Javascript -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script src="js/main.js"></script>
 </body>
 

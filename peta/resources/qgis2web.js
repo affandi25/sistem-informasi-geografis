@@ -30,7 +30,19 @@ var map = new ol.Map({
 });
 
 
-map.getView().fit([12080521.888234, -1275378.490748, 12649078.879689, -534254.449639], map.getSize());
+/* Extent peta bawaan qgis2web mencakup laut jauh di selatan, sehingga fit()
+   memperkecil Jawa Tengah. Bingkai eksplisit ke extent layer choropleth. */
+function frameChoropleth() {
+    var ext = lyr_petaa_pesebaran_jateng_0.getSource().getExtent();
+    var el = map.getTargetElement();
+    var w = el.clientWidth;
+    var h = el.clientHeight;
+    if (!w || !h) { return; }
+    var res = Math.max((ext[2] - ext[0]) / w, (ext[3] - ext[1]) / h) * 1.06;
+    map.getView().setCenter([(ext[0] + ext[2]) / 2, (ext[1] + ext[3]) / 2]);
+    map.getView().setResolution(res);
+}
+frameChoropleth();
 
 var NO_POPUP = 0
 var ALL_FIELDS = 1
