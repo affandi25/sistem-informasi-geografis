@@ -945,28 +945,6 @@ html:not(.aos-ready) [data-aos] {
 }
 .note-box p { font-size: .8125rem; margin: 0; }
 
-/* ---------- Back to top ---------- */
-.back-to-top {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 1035;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--primary);
-  color: #fff;
-  box-shadow: var(--shadow-2);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
-  transition: opacity .2s ease, transform .2s ease, visibility .2s, background-color .18s ease;
-}
-.back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
-.back-to-top:hover { background: var(--primary-bright); color: #fff; }
-
 /* ---------- Halaman dalam (about, analisis, contact, 404) ---------- */
 .hero--page { padding: clamp(2.25rem, 4vw, 3.25rem) 0 clamp(2.5rem, 4.5vw, 3.5rem); }
 .hero--page .hero-inner { text-align: left; }
