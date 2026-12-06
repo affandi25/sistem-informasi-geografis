@@ -71,7 +71,7 @@
             </ol>
             <h1 class="hero-title">Metodologi &amp; Sumber Data Analisis</h1>
             <p class="hero-lead">
-                Pendekatan deskriptif kuantitatif berbasis analisis spasial multitemporal: data publikasi BPS dipadukan dengan poligon administrasi 35 kabupaten/kota di Quantum GIS.
+                Pendekatan kuantitatif deskriptif berbasis analisis spasial (SIG): memadukan data BPS 2024&ndash;2025 dengan batas administrasi BIG di QGIS dan WebGIS metode Waterfall.
             </p>
         </div>
     </section>
@@ -88,19 +88,19 @@
                     </div>
                     <div class="prose mb-4">
                         <p>
-                            Jaringan internet dan sinyal telepon seluler memiliki peran krusial dalam mendukung komunikasi, percepatan ekonomi digital, akses pendidikan, dan efisiensi pelayanan publik. Seiring melonjaknya kebutuhan akses data cepat, jaringan generasi 4G dan 5G semakin dituntut untuk hadir merata di wilayah pedesaan maupun perkotaan.
+                            Jaringan internet dan sinyal telepon seluler berperan vital dalam mendukung komunikasi, kegiatan ekonomi, pendidikan, dan pelayanan publik. Data BPS Provinsi Jawa Tengah menunjukkan jumlah desa/kelurahan penerima sinyal 4G/5G naik dari <strong>8.316 (2024)</strong> menjadi <strong>8.333 (2025)</strong> dari total <strong>8.563</strong> desa/kelurahan, sehingga wilayah tanpa jaringan turun dari 247 menjadi 230 desa/kelurahan.
                         </p>
                         <p>
-                            Namun, kondisi geografis Provinsi Jawa Tengah yang beragam (membentang dari dataran pesisir utara dan selatan hingga jajaran pegunungan dan perbukitan terjal) menjadi tantangan besar bagi perambatan gelombang radio seluler (Adrianto &amp; Herlambang, 2022). Akibatnya, perubahan ketersediaan sinyal tidak berlangsung seragam di seluruh wilayah.
+                            Penelitian terdahulu cenderung berhenti pada satu titik waktu atau satu studi kasus (Adrianto &amp; Herlambang, 2024; Mariyana &amp; Wibowo, 2024; Putra et al., 2024; Hargandi et al., 2026). Penelitian ini mengisi celah tersebut dengan memetakan selisih persentase ketercakupan 4G/5G/LTE antarperiode 2024&ndash;2025 di 35 kabupaten/kota Jawa Tengah.
                         </p>
                     </div>
 
                     <div class="callout d-flex gap-3">
-                        <span class="icon-tile"><i class="bi bi-graph-up"></i></span>
+                        <span class="icon-tile"><i class="bi bi-shield-check"></i></span>
                         <div>
-                            <h3 class="h-card">Pertumbuhan Agregat Jawa Tengah (2024&ndash;2025)</h3>
+                            <h3 class="h-card">Batasan Penelitian</h3>
                             <p class="txt-sm mb-0">
-                                Total desa penerima sinyal 4G/5G meningkat dari <strong>8.316 desa (2024)</strong> menjadi <strong>8.333 desa (2025)</strong>, atau bertambah <strong>+17 desa</strong> se-Provinsi Jawa Tengah.
+                                Penelitian ini hanya memetakan perubahan sebaran ketercakupan jumlah dan persentase desa/kelurahan terjangkau jaringan 4G/5G yang tercatat BPS, <strong>bukan</strong> mengukur kekuatan sinyal, kecepatan unduh, maupun kualitas jaringan di lapangan.
                             </p>
                         </div>
                     </div>
@@ -109,33 +109,33 @@
                 <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
                     <div class="card card--ink">
                         <div class="card-header">
-                            <h2 class="card-title">Kajian Teoritis &amp; Landasan Ilmiah</h2>
+                            <h2 class="card-title">Kajian &amp; Landasan Metodologis</h2>
                         </div>
                         <div class="card-body stack">
                             <div class="d-flex gap-3">
                                 <span class="icon-tile"><i class="bi bi-map"></i></span>
                                 <div>
-                                    <h3 class="h-card">Sistem Informasi Geografis (SIG)</h3>
+                                    <h3 class="h-card">Pendekatan Kuantitatif Deskriptif (Non-Reaktif)</h3>
                                     <p class="txt-xs mb-0">
-                                        SIG digunakan untuk mengolah data berbasis lokasi spasial dan memvisualisasikan dinamika jangkauan sinyal ponsel dengan batas wilayah administrasi desa dan kabupaten secara presisi (Pangestu &amp; Sumarno, 2023).
+                                        Seluruh data diambil dari dokumen resmi BPS dan BIG tanpa memerlukan tanggapan responden, mencakup 29 kabupaten dan 6 kota di Jawa Tengah periode 2024&ndash;2025.
                                     </p>
                                 </div>
                             </div>
                             <div class="d-flex gap-3">
                                 <span class="icon-tile"><i class="bi bi-geo-alt"></i></span>
                                 <div>
-                                    <h3 class="h-card">Pemetaan Daerah Krisis Sinyal</h3>
+                                    <h3 class="h-card">Normalisasi Persentase Ketercakupan</h3>
                                     <p class="txt-xs mb-0">
-                                        SIG mempermudah identifikasi lokasi blank spot atau wilayah berbukit dengan pelemahan sinyal signifikan guna perencanaan penguat jaringan (Adrianto &amp; Herlambang, 2022).
+                                        Mengadaptasi Nandana et al. (2026) &amp; BPS (2026), jumlah desa dinormalisasi ke persentase per wilayah agar daerah dengan total desa berbeda tetap dapat dibandingkan secara setara.
                                     </p>
                                 </div>
                             </div>
                             <div class="d-flex gap-3">
-                                <span class="icon-tile"><i class="bi bi-people"></i></span>
+                                <span class="icon-tile"><i class="bi bi-code-square"></i></span>
                                 <div>
-                                    <h3 class="h-card">Ketimpangan Cakupan Kota vs Desa</h3>
+                                    <h3 class="h-card">Pengembangan WebGIS Metode Waterfall</h3>
                                     <p class="txt-xs mb-0">
-                                        Pemasangan infrastruktur generasi terbaru seperti 5G cenderung teraglomerasi di pusat perkotaan, sehingga pemantauan geospasial berkala penting untuk mencegah melebarnya disparitas digital (Ambadar et al., 2023).
+                                        Visualisasi hasil QGIS disajikan melalui WebGIS yang dikembangkan secara terstruktur dengan metode Waterfall (Mariyana &amp; Wibowo, 2024) menggunakan HTML, CSS, JavaScript, dan <em>qgis2web</em>.
                                     </p>
                                 </div>
                             </div>
@@ -163,17 +163,17 @@
                             <div class="d-flex gap-3 mb-3">
                                 <span class="icon-tile"><i class="bi bi-layers"></i></span>
                                 <div>
-                                    <h3 class="card-title">1. Data Spasial (Vektor Wilayah)</h3>
-                                    <p class="card-sub">Format: Shapefile (.shp)</p>
+                                    <h3 class="card-title">1. Data Spasial (Batas Administrasi BIG)</h3>
+                                    <p class="card-sub">Badan Informasi Geospasial / Ina-Geoportal</p>
                                 </div>
                             </div>
                             <p class="txt-sm">
-                                Peta digital batas wilayah administrasi 35 Kabupaten/Kota di Provinsi Jawa Tengah berformat shapefile (*.shp). Data ini memuat geometri poligon batas wilayah resmi yang diakui pemerintah.
+                                Peta digital batas wilayah administrasi 35 Kabupaten/Kota di Provinsi Jawa Tengah (29 kabupaten dan 6 kota) bersumber dari Badan Informasi Geospasial (BIG) / Ina-Geoportal sebagai dasar pemetaan tematik.
                             </p>
                             <div class="callout">
                                 <p class="txt-xs mb-0">
                                     <i class="bi bi-check-circle text-peningkatan"></i>
-                                    Digunakan sebagai layer spasial dasar (<em>basemap</em>) pada kanvas kerja perangkat lunak Quantum GIS (QGIS).
+                                    Diperiksa dan disesuaikan di perangkat lunak Quantum GIS (QGIS) sebelum proses penggabungan atribut.
                                 </p>
                             </div>
                         </div>
@@ -186,20 +186,20 @@
                             <div class="d-flex gap-3 mb-3">
                                 <span class="icon-tile"><i class="bi bi-table"></i></span>
                                 <div>
-                                    <h3 class="card-title">2. Data Non-Spasial (BPS Jateng)</h3>
-                                    <p class="card-sub">Publikasi resmi Badan Pusat Statistik</p>
+                                    <h3 class="card-title">2. Data Non-Spasial &amp; Rumus Analisis</h3>
+                                    <p class="card-sub">Publikasi BPS Provinsi Jawa Tengah 2024 &amp; 2025</p>
                                 </div>
                             </div>
                             <p class="txt-sm">
-                                Data tabular sekunder Badan Pusat Statistik (BPS) Provinsi Jawa Tengah mengenai <em>"Banyaknya Desa/Kelurahan menurut Kabupaten/Kota dan Penerimaan Sinyal Internet Telepon Seluler di Provinsi Jawa Tengah"</em> Tahun 2024 dan 2025, khusus pada variabel sinyal 4G/5G/LTE.
+                                Data statistik banyaknya desa/kelurahan menurut kabupaten/kota dan penerimaan sinyal 4G/5G/LTE (total 8.563 desa/kelurahan), dihitung persentase ketercakupan, laju perubahan, rata-rata (<em>mean</em>), dan simpangan baku (<em>standar deviasi</em>).
                             </p>
                             <div class="callout">
                                 <p class="txt-xs mb-1">
                                     <i class="bi bi-calculator"></i>
-                                    Dihitung nilai selisih perubahannya melalui formula matematis:
+                                    Formula ketercakupan &amp; laju perubahan (poin persentase):
                                 </p>
                                 <div class="txt-sm fw-bold text-ink">
-                                    &Delta; Desa 4G/5G = Desa<sub>2025</sub> &minus; Desa<sub>2024</sub>
+                                    P<sub>t</sub> = (N<sub>t</sub> / T) &times; 100% &nbsp;&bull;&nbsp; &Delta;P = P<sub>2025</sub> &minus; P<sub>2024</sub>
                                 </div>
                             </div>
                         </div>
@@ -236,34 +236,55 @@
                         <li class="flow-item">
                             <span class="flow-num">1</span>
                             <div>
-                                <h3>Identifikasi Kebutuhan Data</h3>
-                                <p>Mengidentifikasi data spasial (peta batas wilayah administrasi Kab/Kota *.shp) dan data non-spasial ketersediaan sinyal 4G/5G dari BPS Jawa Tengah tahun 2024 dan 2025.</p>
+                                <h3>Identifikasi Masalah &amp; Studi Literatur</h3>
+                                <p>Menentukan tujuan penelitian, celah riset periode 2024&ndash;2025, serta kebutuhan data spasial dan nonspasial.</p>
                             </div>
                         </li>
                         <li class="flow-item">
                             <span class="flow-num">2</span>
                             <div>
-                                <h3>Pengelompokan Data &amp; Tabel Selisih (&Delta;)</h3>
-                                <p>Mempersiapkan shapefile dan menghitung selisih jumlah desa bersinyal 4G/5G tiap kabupaten/kota: <strong class="text-primary">&Delta; = Desa<sub>2025</sub> &minus; Desa<sub>2024</sub></strong>.</p>
+                                <h3>Pengumpulan Data Spasial &amp; Nonspasial</h3>
+                                <p>Pemeriksaan batas administrasi kabupaten/kota (BIG) di QGIS dan penyusunan tabel data BPS 2024&ndash;2025 di Excel.</p>
                             </div>
                         </li>
                         <li class="flow-item">
                             <span class="flow-num">3</span>
                             <div>
-                                <h3>Kombinasi Data melalui Table Join QGIS</h3>
-                                <p>Menggabungkan data atribut tabel selisih ke dalam layer shapefile poligon batas kabupaten/kota di Quantum GIS menggunakan fungsi <em>Table Join</em> berbasis kunci nama wilayah.</p>
+                                <h3>Perhitungan Persentase Ketercakupan</h3>
+                                <p>Menghitung <strong class="text-primary">P<sub>t</sub> = (N<sub>t</sub> / T) &times; 100%</strong> untuk menyetarakan perbandingan antarwilayah dengan jumlah desa berbeda.</p>
                             </div>
                         </li>
                         <li class="flow-item">
                             <span class="flow-num">4</span>
                             <div>
-                                <h3>Klasifikasi Simbol &amp; Layouting Peta Tematik</h3>
-                                <p class="mb-2">Mengklasifikasikan wilayah ke dalam 3 kelas visualisasi dan mengekspor peta ke dalam layout kartografi standar:</p>
+                                <h3>Perhitungan Laju Perubahan (&Delta;P)</h3>
+                                <p>Menghitung selisih poin persentase <strong class="text-primary">&Delta;P = P<sub>2025</sub> &minus; P<sub>2024</sub></strong> beserta rata-rata, median, dan standar deviasi.</p>
+                            </div>
+                        </li>
+                        <li class="flow-item">
+                            <span class="flow-num">5</span>
+                            <div>
+                                <h3>Klasifikasi Tipologi Perubahan</h3>
+                                <p class="mb-2">Mengelompokkan 35 kabupaten/kota ke dalam 3 kelas tipologi:</p>
                                 <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge badge-peningkatan"><i class="bi bi-circle"></i> &Delta; &gt; 0</span>
-                                    <span class="badge badge-tetap"><i class="bi bi-circle"></i> &Delta; = 0</span>
-                                    <span class="badge badge-penurunan"><i class="bi bi-circle"></i> &Delta; &lt; 0</span>
+                                    <span class="badge badge-peningkatan"><i class="bi bi-circle-fill"></i> Meningkat (&Delta;P &gt; 0)</span>
+                                    <span class="badge badge-tetap"><i class="bi bi-circle-fill"></i> Tetap (&Delta;P = 0)</span>
+                                    <span class="badge badge-penurunan"><i class="bi bi-circle-fill"></i> Menurun (&Delta;P &lt; 0)</span>
                                 </div>
+                            </div>
+                        </li>
+                        <li class="flow-item">
+                            <span class="flow-num">6</span>
+                            <div>
+                                <h3>Visualisasi Data dalam Bentuk Peta (QGIS)</h3>
+                                <p>Menggabungkan atribut statistik ke poligon kabupaten/kota melalui proses <em>join</em> di QGIS menjadi peta tematik perubahan sinyal.</p>
+                            </div>
+                        </li>
+                        <li class="flow-item">
+                            <span class="flow-num">7</span>
+                            <div>
+                                <h3>Pengembangan WebGIS (Metode Waterfall)</h3>
+                                <p>Mengimplementasikan peta interaktif menggunakan HTML, CSS, JavaScript, dan <em>qgis2web</em> agar dapat dieksplorasi secara daring.</p>
                             </div>
                         </li>
                     </ol>

@@ -25,13 +25,13 @@
   --cyan: #38bdf8;
   --cyan-deep: #006083;
 
-  /* Tipologi */
-  --up: #0052cc;
-  --up-soft: #e8efff;
-  --flat: #006083;
-  --flat-soft: #e3f5fd;
-  --down: #ba1a1a;
-  --down-soft: #ffe9e6;
+  /* Tipologi (selaras peta artikel: hijau, abu-abu, merah) */
+  --up: #15803d;
+  --up-soft: #dcfce7;
+  --flat: #64748b;
+  --flat-soft: #f1f5f9;
+  --down: #dc2626;
+  --down-soft: #fee2e2;
 
   --r-card: 16px;
   --r-inner: 12px;

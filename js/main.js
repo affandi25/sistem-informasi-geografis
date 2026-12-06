@@ -92,24 +92,30 @@ $(document).ready(function () {
         this.reset();
     });
 
-    // Export Table to CSV
+    // Export Table to CSV (gabungan persentase & jumlah desa sesuai artikel)
     $('#btn-export-csv').on('click', function () {
         var csv = [];
-        csv.push(['No', 'Kabupaten/Kota', 'Jumlah Desa 4G/5G (2024)', 'Jumlah Desa 4G/5G (2025)', 'Perubahan (Delta)', 'Keterangan Tipologi'].join(','));
+        csv.push(['No', 'Kabupaten/Kota', 'Persentase 2024', 'Persentase 2025', 'Selisih (Poin %)', 'Desa 2024', 'Desa 2025', 'Selisih Desa', 'Keterangan'].join(','));
 
         $('#data-table-body tr:not(#table-no-data)').each(function () {
-            var row = [];
-            $(this).find('td').each(function (idx) {
-                var text = $(this).text().trim().replace(/,/g, '');
-                row.push('"' + text + '"');
-            });
-            if (row.length > 0) {
-                csv.push(row.join(','));
-            }
+            var tr = $(this);
+            var cols = tr.find('td');
+            if (cols.length < 6) return;
+            var row = [
+                '"' + $(cols[0]).text().trim() + '"',
+                '"' + $(cols[1]).text().trim() + '"',
+                '"' + $(cols[2]).text().trim() + '"',
+                '"' + $(cols[3]).text().trim() + '"',
+                '"' + $(cols[4]).text().trim() + '"',
+                '"' + (tr.data('desa24') || '') + '"',
+                '"' + (tr.data('desa25') || '') + '"',
+                '"' + (tr.data('deltadesa') || '') + '"',
+                '"' + $(cols[5]).text().trim() + '"'
+            ];
+            csv.push(row.join(','));
         });
 
-        // Add aggregate row
-        csv.push(['"TOTAL"', '"SE-PROVINSI JAWA TENGAH"', '"8316"', '"8333"', '"+17"', '"Peningkatan Agregat"'].join(','));
+        csv.push(['"RATA-RATA"', '"35 KABUPATEN/KOTA JAWA TENGAH"', '"97,60%"', '"97,81%"', '"+0,20%"', '"8316"', '"8333"', '"+17"', '"Meningkat"'].join(','));
 
         var csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv.join('\n'));
         var downloadLink = document.createElement('a');
@@ -127,59 +133,63 @@ $(document).ready(function () {
         if (cols.length < 6) return;
 
         var regName = $(cols[1]).text().trim();
-        var desa2024 = $(cols[2]).text().trim();
-        var desa2025 = $(cols[3]).text().trim();
-        var delta = $(cols[4]).text().trim();
+        var pct2024 = $(cols[2]).text().trim();
+        var pct2025 = $(cols[3]).text().trim();
+        var deltaPct = $(cols[4]).text().trim();
+        var desa2024 = row.data('desa24');
+        var desa2025 = row.data('desa25');
+        var deltaDesa = row.data('deltadesa');
         var tipologi = row.data('status') || 'all';
 
         $('#modal-region-name').text(regName);
-        $('#modal-desa-2024').text(desa2024 + ' Desa');
-        $('#modal-desa-2025').text(desa2025 + ' Desa');
-        $('#modal-delta-val').text(delta);
+        $('#modal-desa-2024').text(pct2024 + (desa2024 ? ' (' + desa2024 + ' desa)' : ''));
+        $('#modal-desa-2025').text(pct2025 + (desa2025 ? ' (' + desa2025 + ' desa)' : ''));
+        $('#modal-delta-val').text(deltaPct + (deltaDesa !== undefined ? ' (' + deltaDesa + ' desa)' : ''));
 
         var badgeEl = $('#modal-tipologi-badge');
         var deltaBox = $('#modal-delta-box');
         var notesEl = $('#modal-spatial-notes');
 
-        // Reset classes
         badgeEl.removeClass('badge-peningkatan badge-tetap badge-penurunan');
         deltaBox.removeClass('text-success text-secondary text-danger');
 
         var notes = '';
 
         if (tipologi === 'peningkatan') {
-            badgeEl.addClass('badge-peningkatan').text('Tipologi Peningkatan (Δ > 0)');
+            badgeEl.addClass('badge-peningkatan').text('Tipologi Peningkatan (\u0394P > 0)');
             deltaBox.addClass('text-success');
-            if (regName === 'Cilacap' || regName === 'Banjarnegara') {
-                notes = 'Wilayah ini mencatat penambahan terbesar se-Jawa Tengah (+10 desa). Ekspansi jaringan didorong oleh prioritas pembangunan menara pemancar baru di pedesaan yang sebelumnya berstatus blank spot.';
-            } else if (regName === 'Banyumas' || regName === 'Pemalang') {
-                notes = 'Mengalami pertumbuhan signifikan (+7 desa). Modernisasi pita frekuensi seluler mampu memperluas daya pancar sinyal menembus permukiman perdesaan.';
+            if (regName === 'Banjarnegara') {
+                notes = 'Banjarnegara mencatat peningkatan persentase tertinggi se-Jawa Tengah (+3,60 poin persentase, dari 91,73% menjadi 95,32%). Sejalan dengan temuan artikel, perluasan ketercakupan ini mendukung kebutuhan produktivitas dan kesiapan fasilitas layanan di perdesaan.';
+            } else if (regName === 'Cilacap') {
+                notes = 'Cilacap mencatat kenaikan terbesar kedua (+3,52 poin persentase, dari 93,31% menjadi 96,83% dengan +10 desa terjangkau).';
+            } else if (regName === 'Pemalang' || regName === 'Banyumas') {
+                notes = 'Termasuk wilayah dengan ekspansi tertinggi di Jawa Tengah (+3,14 poin untuk Pemalang dan +2,11 poin untuk Banyumas).';
             } else {
-                notes = 'Masuk dalam 15 daerah peningkatan di Jawa Tengah. Pembangunan infrastruktur berjalan aktif menjangkau wilayah pemukiman yang memiliki ruang perluasan layanan telekomunikasi.';
+                notes = 'Masuk dalam 15 kabupaten/kota dengan peningkatan ketercakupan jaringan 4G/5G pada periode 2024-2025.';
             }
         } else if (tipologi === 'tetap') {
-            badgeEl.addClass('badge-tetap').text('Tipologi Tetap / Stagnan (Δ = 0)');
+            badgeEl.addClass('badge-tetap').text('Tipologi Tetap (\u0394P = 0,00%)');
             deltaBox.addClass('text-secondary');
-            if (regName.indexOf('Kota') > -1) {
-                notes = 'Merupakan kota otonom dalam kondisi jenuh (saturasi 100%). Seluruh kelurahan telah memiliki akses 4G/5G sejak 2024, sehingga secara statistik tidak ada lagi desa yang dapat ditambahkan.';
+            if (regName === 'Kota Pekalongan') {
+                notes = 'Kota Pekalongan berada pada kondisi tetap di angka 96,30% (26 kelurahan) di kedua tahun pengamatan sehingga masih menyisakan ruang pemerataan menuju 100%.';
+            } else if (regName.indexOf('Kota') > -1) {
+                notes = 'Merupakan kota otonom yang telah mencapai ketercakupan 100,00% sejak 2024 hingga 2025 sehingga selisih antartahun bernilai 0,00 poin persentase.';
             } else {
-                notes = 'Ketersediaan desa bersinyal 4G/5G berada pada angka stabil di kedua tahun. Kondisi ini perlu dicermati untuk memastikan apakah seluruh desa telah terlayani penuh atau memerlukan investasi pemancar baru.';
+                notes = 'Ketercakupan desa bersinyal 4G/5G tetap stabil pada 2024 dan 2025 (selisih 0,00 poin persentase). Kabupaten yang belum 100% masih perlu dipantau untuk pemerataan desa tersisa.';
             }
         } else if (tipologi === 'penurunan') {
-            badgeEl.addClass('badge-penurunan').text('Tipologi Penurunan Sinyal (Δ < 0)');
+            badgeEl.addClass('badge-penurunan').text('Tipologi Penurunan (\u0394P < 0)');
             deltaBox.addClass('text-danger');
             if (regName === 'Kendal') {
-                notes = 'Penurunan 18 desa 4G/5G di Kendal terbukti berbanding lurus dengan melonjaknya desa bersinyal 2.5G/EDGE dari 0 (2024) menjadi 20 desa (2025). Hal ini membuktikan menara BTS tidak dibongkar, melainkan sinyal ponsel melemah terhalang kontur perbukitan (wilayah selatan Kendal) sehingga otomatis beralih ke jaringan pita sempit.';
-            } else if (regName === 'Temanggung') {
-                notes = 'Penurunan 6 desa dipengaruhi kuat oleh posisi geografis di antara lereng Gunung Sindoro dan Sumbing, menciptakan lembah-lembah terisolir yang kerap mengalami fenomena bayangan sinyal (shadow zone).';
-            } else if (regName === 'Blora') {
-                notes = 'Penurunan 6 desa dipengaruhi karakteristik bentang hutan jati dan perbukitan kapur Kendeng Utara yang membatasi daya rambat gelombang mikro radio seluler.';
+                notes = 'Kendal mencatat penurunan terdalam di Jawa Tengah (-6,29 poin persentase, dari 98,25% menjadi 91,96%). Wilayah ini menjadi prioritas utama verifikasi ke operator atau dinas terkait guna memastikan apakah penurunan berasal dari kondisi lapangan (topografi perbukitan/hambatan fisik) atau perbedaan pencatatan antartahun.';
+            } else if (regName === 'Temanggung' || regName === 'Blora') {
+                notes = 'Termasuk daerah dengan penurunan cukup tajam (' + deltaPct + ' poin). Artikel mencatat penurunan sebaran dapat dipengaruhi kondisi topografi, hambatan fisik pepohonan/perbukitan, spesifikasi dan arah antena, serta kepadatan pengguna (Pratama et al., 2022; Triyani et al., 2026).';
             } else {
-                notes = 'Penurunan pada laporan BPS menunjukkan bahwa saat pendataan, sinyal utama di kantor desa melemah dan turun ke 2G/3G akibat cuaca, trafik padat, atau rintangan kontur alam berbukit.';
+                notes = 'Masuk dalam 9 kabupaten yang mengalami penurunan persentase ketercakupan. Penurunan agregat perlu diverifikasi ke data operator atau dinas terkait sebelum dibaca sebagai hilangnya layanan.';
             }
         }
 
-        notesEl.html(notes);
+        notesEl.text(notes);
         var detailModal = new bootstrap.Modal(document.getElementById('detailModal'));
         detailModal.show();
     });
