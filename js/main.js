@@ -19,7 +19,7 @@
         });
     }
 
-    // Sticky Navbar + tombol kembali ke atas
+    // Sticky Navbar
     $(window).scroll(function () {
         var y = $(this).scrollTop();
         if (y > 300) {
@@ -27,17 +27,11 @@
         } else {
             $('.sticky-top').removeClass('shadow-sm').css('top', '-100px');
         }
-        $('.back-to-top').toggleClass('is-visible', y > 600);
-    });
-
-    $('.back-to-top').click(function (e) {
-        e.preventDefault();
-        window.scrollTo(0, 0); // html { scroll-behavior: smooth } yang menganimasikan
     });
 
 })(jQuery);
 
-// Table Search, Filter, CSV Export, Modal Inspector & Contact Form (GeoSignal Jateng)
+// Table Search, Filter, CSV Export & Modal Inspector (GeoSignal Jateng)
 $(document).ready(function () {
     var currentFilter = 'all';
 
@@ -83,14 +77,6 @@ $(document).ready(function () {
 
         $('#visible-row-count').text(visibleCount);
     }
-
-    // Contact Form Handling with Functional Feedback (Anti-Slop R-26)
-    $('#contact-form').on('submit', function (e) {
-        e.preventDefault();
-        var name = $('#name').val() || 'Pengunjung';
-        alert('Terima kasih, ' + name + '! Pesan atau usulan data spasial Anda telah berhasil dicatat untuk korespondensi ilmiah Muhammad Yusuf Affandi (UPGRIS).');
-        this.reset();
-    });
 
     // Export Table to CSV (gabungan persentase & jumlah desa sesuai artikel)
     $('#btn-export-csv').on('click', function () {

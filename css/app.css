@@ -232,23 +232,6 @@ html:not(.aos-ready) [data-aos] {
 .hero-byline {
   text-shadow: 0 2px 14px rgba(6, 15, 28, .75);
 }
-.hero--home .chip {
-  background: rgba(8, 21, 42, .55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(70% 62% at 50% 32%, #000 0%, transparent 76%);
-  mask-image: radial-gradient(70% 62% at 50% 32%, #000 0%, transparent 76%);
-  pointer-events: none;
-}
 .hero-inner { position: relative; z-index: 1; text-align: center; }
 
 .hero-title {
@@ -283,31 +266,7 @@ html:not(.aos-ready) [data-aos] {
   flex-wrap: wrap;
   justify-content: center;
   gap: .75rem;
-  margin-bottom: 2rem;
 }
-
-.hero-chips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .5rem;
-}
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  padding: .45rem .95rem;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(255, 255, 255, .16);
-  color: #dbe6f5;
-  font-size: .8125rem;
-  font-weight: 600;
-}
-.chip i { color: #7bd0ff; font-size: .95rem; }
 
 /* ---------- Sections ---------- */
 .section { padding: clamp(2.75rem, 5vw, 4.25rem) 0; }
@@ -834,12 +793,12 @@ html:not(.aos-ready) [data-aos] {
 .badge-peningkatan {
   background: var(--up-soft) !important;
   color: var(--up) !important;
-  border: 1px solid rgba(0, 82, 204, .18);
+  border: 1px solid rgba(21, 128, 61, .2);
 }
 .badge-tetap {
   background: var(--flat-soft) !important;
   color: var(--flat) !important;
-  border: 1px solid rgba(0, 96, 131, .18);
+  border: 1px solid rgba(100, 116, 139, .2);
 }
 .badge-penurunan {
   background: var(--down-soft) !important;
@@ -861,62 +820,6 @@ html:not(.aos-ready) [data-aos] {
 .text-peningkatan { color: var(--up) !important; }
 .text-tetap { color: var(--flat) !important; }
 .text-penurunan { color: var(--down) !important; }
-
-/* ---------- Quote ---------- */
-/* The table column is ~1400px tall; a stretched panel left a large empty
-   blue slab. Keep the panel at its natural height and pin it while reading. */
-.quote-card {
-  position: sticky;
-  top: 5.75rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.75rem;
-  height: auto;
-  padding: clamp(1.5rem, 2.4vw, 2.25rem);
-  border-radius: var(--r-card);
-  color: #fff;
-  background: linear-gradient(152deg, #0052cc 0%, #0040a2 62%, #00307c 100%);
-  box-shadow: var(--shadow-2);
-  overflow: hidden;
-}
-.quote-card::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 62%;
-  height: 55%;
-  background: linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0));
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
-  pointer-events: none;
-}
-.quote-mark { display: block; font-size: 2.6rem; line-height: .8; color: #b3c5ff; font-weight: 800; }
-.quote-text {
-  position: relative;
-  z-index: 1;
-  font-size: clamp(1rem, 1.35vw, 1.3rem);
-  line-height: 1.55;
-  font-weight: 500;
-  color: #f0f5ff !important;
-  margin: .75rem 0 0;
-  text-wrap: pretty;
-}
-.quote-author { position: relative; z-index: 1; display: flex; align-items: center; gap: .75rem; }
-.quote-avatar {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--primary);
-  font-size: .8125rem;
-  font-weight: 800;
-}
-.quote-name { display: block; font-size: .875rem; font-weight: 700; color: #fff; }
-.quote-role { display: block; font-size: .75rem; color: #c9d9f5; line-height: 1.45; }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -1226,7 +1129,6 @@ html:not(.aos-ready) [data-aos] {
   .map-embed { height: 460px; }
   .filter-console { border-radius: 20px; }
   .search-box { max-width: none; }
-  .quote-card { position: static; top: auto; }
 }
 
 @media (max-width: 767.98px) {
@@ -1243,7 +1145,6 @@ html:not(.aos-ready) [data-aos] {
   .map-legend,
   .map-foot,
   .table-wrap-foot { padding: .7rem 1rem; }
-  .quote-card { padding: 1.35rem; }
   .spot-banner { height: 116px; }
 
   /* Ponsel: yang menentukan adalah selisih dan tipologi, bukan angka mentah.
@@ -1263,8 +1164,6 @@ html:not(.aos-ready) [data-aos] {
 @media (max-width: 575.98px) {
   .seg-tray { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem; width: 100%; }
   .btn-filter-status { padding: .5rem .4rem !important; }
-  /* Tiga chip bertumpuk terlihat seperti tombol; rapatkan agar dua sebaris. */
-  .chip { font-size: .75rem; padding: .4rem .75rem; gap: .35rem; }
   /* Kolom Tipe mengulang kata "Kota"/"Kabupaten" yang sudah ada di nama. */
   #table-rekap-stagnan { min-width: 0; }
   #table-rekap-stagnan th:nth-child(2),
