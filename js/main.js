@@ -87,16 +87,17 @@ $(document).ready(function () {
             var tr = $(this);
             var cols = tr.find('td');
             if (cols.length < 6) return;
+            var esc = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
             var row = [
-                '"' + $(cols[0]).text().trim() + '"',
-                '"' + $(cols[1]).text().trim() + '"',
-                '"' + $(cols[2]).text().trim() + '"',
-                '"' + $(cols[3]).text().trim() + '"',
-                '"' + $(cols[4]).text().trim() + '"',
-                '"' + (tr.data('desa24') || '') + '"',
-                '"' + (tr.data('desa25') || '') + '"',
-                '"' + (tr.data('deltadesa') || '') + '"',
-                '"' + $(cols[5]).text().trim() + '"'
+                esc($(cols[0]).text().trim()),
+                esc($(cols[1]).text().trim()),
+                esc($(cols[2]).text().trim()),
+                esc($(cols[3]).text().trim()),
+                esc($(cols[4]).text().trim()),
+                esc(tr.data('desa24') || ''),
+                esc(tr.data('desa25') || ''),
+                esc(tr.data('deltadesa') || ''),
+                esc($(cols[5]).text().trim())
             ];
             csv.push(row.join(','));
         });
